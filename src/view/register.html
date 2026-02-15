@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription</title>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0f172a',
+            accent: '#b088f9',
+            luxe: '#0b1226'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(176, 136, 249, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 20px rgba(176, 136, 249, 0.6);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .card-glow {
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .background-container {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/img-conn.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body class="background-container min-h-screen text-white flex items-center justify-center">
+
+  <div class="max-w-md w-full mx-auto px-6 py-12">
+
+    <div
+      class="relative max-w-md w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 shadow-xl overflow-hidden animate-in card-glow">
+
+      <div class="absolute inset-0 -z-10 pointer-events-none">
+        <img src="assets/bg-1.svg" alt="bg" class="w-full h-full object-cover opacity-60 scale-[1.03]" />
+        <div class="absolute inset-0 bg-black/30 mix-blend-overlay"></div>
+      </div>
+
+      <div class="relative z-10">
+        <div class="flex items-center gap-4 mb-6">
+          <img src="assets/logo.svg" alt="logo" class="w-14 h-14 rounded-lg object-cover" />
+          <div>
+            <h1 class="text-2xl font-semibold">Créer un compte</h1>
+            <p class="text-sm text-gray-300">Remplissez les informations pour vous inscrire</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <input id="name" type="text" placeholder="Nom complet"
+            class="w-full bg-white/10 text-black border border-white/10 px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent" />
+          <input id="email" type="email" placeholder="Email"
+            class="w-full bg-white/10 text-black border border-white/10 px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent" />
+          <input id="password" type="password" placeholder="Mot de passe"
+            class="w-full bg-white/10 text-black border border-white/10 px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent" />
+
+          <button onclick="register()"
+            class="w-full bg-accent text-white font-medium py-3 rounded-lg shadow hover:brightness-110 hover:scale-105 transition-all duration-200">S'inscrire</button>
+
+          <p id="msg" class="text-sm text-yellow-300"></p>
+          <div class="text-center mt-2">
+            <a href="../view/index.html" class="text-sm text-gray-300 hover:underline">Déjà un compte ? Connexion</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../controlleur/auth.js"></script>
+</body>
+
+</html>

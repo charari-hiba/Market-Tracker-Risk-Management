@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Market Tracker</title>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#0b1226', accent: '#7c3aed' } } } }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 15px rgba(124, 58, 237, 0.2); } 50% { box-shadow: 0 0 25px rgba(124, 58, 237, 0.4); } }
+    .animate-in { animation: fadeInUp 0.6s ease-out; }
+    .card-glow { animation: glow 3s ease-in-out infinite; }
+  </style>
+  <!-- Chart.js pour les graphiques -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#071426] via-[#071033] to-[#05040a] text-white">
+
+  <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <img src="assets/logo.svg" alt="logo" class="w-12 h-12 rounded-md shadow-md animate-pulse" />
+      <h2 class="text-xl font-semibold">📈 Market Tracker</h2>
+    </div>
+    <a href="../view/dashboard.html" class="text-sm px-3 py-2 rounded-md bg-white/5">⬅ Dashboard</a>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6">
+      <input id="assetSearch" type="search" placeholder="Rechercher un actif..." class="min-w-[200px] px-4 py-2 rounded-lg bg-white/6 text-black placeholder-gray-500 focus:outline-none" />
+      <select id="assetSelect" class="px-3 py-2 rounded-lg bg-white/6 text-black">
+        <optgroup label="Cryptomonnaies">
+          <option value="bitcoin">Bitcoin (BTC)</option>
+          <option value="ethereum">Ethereum (ETH)</option>
+          <option value="solana">Solana (SOL)</option>
+          <option value="binance-coin">Binance Coin (BNB)</option>
+          <option value="cardano">Cardano (ADA)</option>
+        </optgroup>
+        <optgroup label="Matières Premières">
+          <option value="gold">Gold (XAU)</option>
+          <option value="silver">Silver (XAG)</option>
+        </optgroup>
+        <optgroup label="Forex (vs USD)">
+          <option value="eur">Euro (EUR)</option>
+          <option value="jpy">Yen Japonais (JPY)</option>
+          <option value="gbp">Livre Sterling (GBP)</option>
+          <option value="aud">Dollar Australien (AUD)</option>
+          <option value="cad">Dollar Canadien (CAD)</option>
+          <option value="chf">Franc Suisse (CHF)</option>
+        </optgroup>
+      </select>
+      <button onclick="loadMarketData()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:shadow-lg hover:scale-105 transition-all duration-200">Actualiser</button>
+    </div>
+
+    <!-- Statistiques 24h -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      <div class="p-4 rounded-xl bg-white/5 border border-white/6">
+        <h3 class="text-sm text-gray-300">💰 Prix Actuel</h3>
+        <p id="currentPrice" class="text-xl font-bold">---</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/5 border border-white/6">
+        <h3 class="text-sm text-gray-300">📊 Variation 24h</h3>
+        <p id="change24h" class="text-xl font-bold">---</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/5 border border-white/6">
+        <h3 class="text-sm text-gray-300">📈 Plus Haut (24h)</h3>
+        <p id="maxPrice" class="text-xl font-bold">---</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/5 border border-white/6">
+        <h3 class="text-sm text-gray-300">📉 Plus Bas (24h)</h3>
+        <p id="minPrice" class="text-xl font-bold">---</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/5 border border-white/6">
+        <h3 class="text-sm text-gray-300">📊 RSI (14)</h3>
+        <p id="rsi" class="text-xl font-bold">---</p>
+      </div>
+    </div>
+
+    <!-- Graphique 24h -->
+    <div class="rounded-xl bg-white/3 p-6 border border-white/6">
+      <h3 class="mb-2">Historique des Prix (24 dernières heures)</h3>
+      <canvas id="priceChart" class="bg-transparent"></canvas>
+    </div>
+  </section>
+
+  <script src="../controlleur/market.js"></script>
+  <script src="../controlleur/notifications.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion</title>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0f172a',
+            accent: '#b088f9',
+            luxe: '#0b1226'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(176, 136, 249, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 20px rgba(176, 136, 249, 0.6);
+      }
+    }
+
+    @keyframes floatY {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .card-glow {
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .bg-float {
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    /* Decorative animated blobs */
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px) saturate(120%);
+      opacity: 0.9;
+      mix-blend-mode: screen;
+    }
+
+    .blob.a {
+      width: 320px;
+      height: 320px;
+      left: -60px;
+      top: -80px;
+      background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.9), rgba(124, 58, 237, 0.5) 40%, transparent 60%);
+      animation: blobMoveA 9s ease-in-out infinite, hue 12s linear infinite;
+    }
+
+    .blob.b {
+      width: 220px;
+      height: 220px;
+      right: -40px;
+      bottom: -60px;
+      background: radial-gradient(circle at 70% 70%, rgba(6, 182, 212, 0.9), rgba(6, 182, 212, 0.45) 40%, transparent 60%);
+      animation: blobMoveB 10s ease-in-out infinite, hue 14s linear infinite;
+    }
+
+    .blob.c {
+      width: 140px;
+      height: 140px;
+      left: 50%;
+      top: 10%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.85), rgba(16, 185, 129, 0.35) 40%, transparent 60%);
+      animation: blobMoveC 11s ease-in-out infinite, hue 16s linear infinite;
+    }
+
+    @keyframes blobMoveA {
+      0% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      50% {
+        transform: translate(12px, -10px) scale(1.02)
+      }
+
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+    }
+
+    @keyframes blobMoveB {
+      0% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      50% {
+        transform: translate(-14px, 12px) scale(1.03)
+      }
+
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+    }
+
+    @keyframes blobMoveC {
+      0% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-8px) scale(1.04)
+      }
+
+      100% {
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    @keyframes hue {
+      from {
+        filter: hue-rotate(0deg);
+      }
+
+      to {
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    /* subtle particle dots */
+    .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.6;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    /* page backdrop styling behind the card */
+    .page-backdrop {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .page-backdrop .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(10, 12, 20, 0.0) 0%, rgba(4, 6, 12, 0.5) 50%, rgba(2, 3, 6, 0.85) 100%);
+      pointer-events: none;
+    }
+
+    .page-backdrop .gradient-shift {
+      position: absolute;
+      inset: -20% -10%;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.12), rgba(6, 182, 212, 0.08) 35%, rgba(16, 185, 129, 0.08) 70%);
+      filter: blur(40px) saturate(120%);
+      transform: rotate(-6deg);
+      opacity: 0.9;
+    }
+
+    .page-backdrop .grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+      background-size: 120px 120px;
+      opacity: 0.25;
+      mix-blend-mode: overlay;
+    }
+
+    .page-backdrop .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      filter: blur(0.5px);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.06);
+    }
+
+    @keyframes floatSlow {
+      0% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+
+      100% {
+        transform: translateY(0)
+      }
+    }
+
+    .page-backdrop .gradient-shift {
+      animation: floatSlow 12s ease-in-out infinite;
+    }
+
+    /* Pour assombrir le fond et faire ressortir ton formulaire */
+    .background-container {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('assets/img-conn.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+
+<body class="background-container min-h-screen text-white flex items-center justify-center">
+
+  <!-- Decorative page backdrop behind the centered card -->
+  <div class="page-backdrop -z-30 pointer-events-none">
+    <div class="gradient-shift"></div>
+    <div class="vignette"></div>
+    <div class="grid"></div>
+    <div class="sparkle" style="left:14%;top:22%;opacity:0.7;"></div>
+    <div class="sparkle" style="left:78%;top:34%;opacity:0.5;"></div>
+    <div class="sparkle" style="left:56%;top:72%;opacity:0.45;"></div>
+  </div>
+
+  <div class="max-w-md w-full mx-auto px-6 py-12">
+
+    <!-- Login card with background image/animation inside the card -->
+    <div
+      class="relative max-w-md w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 shadow-xl overflow-hidden animate-in card-glow">
+
+      <!-- animated background (only inside card) -->
+      <div class="absolute inset-0 -z-10 pointer-events-none">
+        <img src="assets/bg-1.svg" alt="bg" class="w-full h-full object-cover opacity-60 scale-[1.03] bg-float" />
+        <div class="absolute inset-0 bg-black/30 mix-blend-overlay"></div>
+        <div class="blob a"></div>
+        <div class="blob b"></div>
+        <div class="blob c"></div>
+        <div class="dots"></div>
+      </div>
+
+      <div class="relative z-10">
+        <div class="flex items-center gap-4 mb-6">
+          <img src="assets/logo.svg" alt="logo" class="w-14 h-14 rounded-lg object-cover" />
+          <div>
+            <h1 class="text-2xl font-semibold">Bienvenue</h1>
+            <p class="text-sm text-gray-300">Connectez-vous pour accéder à votre dashboard</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <input id="loginEmail" type="email" placeholder="Email"
+            class="w-full bg-white/10 text-black border border-white/10 px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent" />
+          <input id="loginPassword" type="password" placeholder="Mot de passe"
+            class="w-full bg-white/10 text-black border border-white/10 px-4 py-3 rounded-lg placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-accent" />
+          <button onclick="login()"
+            class="w-full bg-accent text-white font-medium py-3 rounded-lg shadow hover:brightness-110 hover:scale-105 transition-all duration-200">Se
+            connecter</button>
+          <p id="loginMsg" class="text-sm text-yellow-300"></p>
+          <div class="text-center mt-2">
+            <a href="../view/register.html" class="text-sm text-gray-300 hover:underline">Créer un compte</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../controlleur/auth.js"></script>
+</body>
+
+</html>

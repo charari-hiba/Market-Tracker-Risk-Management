@@ -1,0 +1,48 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: #1e293b;
+  padding: 25px;
+  width: 300px;
+  border-radius: 8px;
+}
+
+input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #22c55e;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #16a34a;
+}
+
+a {
+  color: #38bdf8;
+  font-size: 14px;
+}
+
+#msg, #loginMsg {
+  margin-top: 10px;
+  font-size: 14px;
+}

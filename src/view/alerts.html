@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Price Alerts</title>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { accent: '#10b981' } } } }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); } 50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.4); } }
+    .animate-in { animation: fadeInUp 0.6s ease-out; }
+    .card-glow { animation: glow 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#041025] via-[#071428] to-[#02030a] text-white">
+
+<header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <div class="flex items-center gap-4">
+    <img src="assets/logo.svg" alt="logo" class="w-12 h-12 rounded-md shadow animate-pulse" />
+    <h2 class="text-xl font-semibold">🔔 Price Alerts</h2>
+  </div>
+  <a href="../view/dashboard.html" class="text-sm px-3 py-2 rounded-md bg-white/5">⬅ Dashboard</a>
+</header>
+
+<section class="max-w-6xl mx-auto px-6 py-8">
+
+  <div class="form rounded-xl bg-white/5 p-6 border border-white/6 mb-6">
+    <div class="flex flex-col sm:flex-row gap-3 items-start">
+      <input id="assetSearchAlerts" type="search" placeholder="Rechercher un actif..." class="min-w-[160px] px-3 py-2 rounded-lg bg-white/6 text-black placeholder-gray-500" />
+      <select id="asset" class="px-3 py-2 rounded-lg bg-white/6 text-black">
+      <optgroup label="Cryptomonnaies">
+        <option value="bitcoin">Bitcoin (BTC)</option>
+        <option value="ethereum">Ethereum (ETH)</option>
+        <option value="solana">Solana (SOL)</option>
+        <option value="binance-coin">Binance Coin (BNB)</option>
+        <option value="cardano">Cardano (ADA)</option>
+      </optgroup>
+      <optgroup label="Matières Premières">
+        <option value="gold">Gold (XAU)</option>
+        <option value="silver">Silver (XAG)</option>
+      </optgroup>
+      <optgroup label="Forex (vs USD)">
+        <option value="eur">Euro (EUR)</option>
+        <option value="jpy">Yen Japonais (JPY)</option>
+        <option value="gbp">Livre Sterling (GBP)</option>
+        <option value="aud">Dollar Australien (AUD)</option>
+        <option value="cad">Dollar Canadien (CAD)</option>
+        <option value="chf">Franc Suisse (CHF)</option>
+      </optgroup>
+    </select>
+
+      <select id="condition" class="px-3 py-2 rounded-lg bg-white/6 text-black">
+        <option value="above">Au-dessus de (prix)</option>
+        <option value="below">En dessous de (prix)</option>
+        <option value="rsi_above">RSI au-dessus de</option>
+        <option value="rsi_below">RSI en dessous de</option>
+      </select>
+
+      <input type="number" id="targetPrice" placeholder="Valeur cible (prix $ ou RSI %)" class="px-3 py-2 rounded-lg bg-white/6 text-black" />
+
+      <button onclick="addAlert()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-400 hover:shadow-lg hover:scale-105 transition-all duration-200">Ajouter alerte</button>
+    </div>
+  </div>
+
+  <h3 class="mb-3">📋 Alertes actives</h3>
+  <ul id="alertList" class="space-y-3"></ul>
+
+</section>
+
+<script src="../controlleur/alerts.js"></script>
+<script src="../controlleur/notifications.js"></script>
+</body>
+</html>

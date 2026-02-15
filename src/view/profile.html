@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil</title>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { accent: '#7c3aed' } } } }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 15px rgba(124, 58, 237, 0.2); } 50% { box-shadow: 0 0 25px rgba(124, 58, 237, 0.4); } }
+    .animate-in { animation: fadeInUp 0.6s ease-out; }
+    .card-glow { animation: glow 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#020613] via-[#071428] to-[#041026] text-white">
+  <header class="max-w-4xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <img src="assets/logo.svg" alt="logo" class="w-12 h-12 rounded-md animate-pulse" />
+      <h2 class="text-xl font-semibold">Mon Profil</h2>
+    </div>
+    <a href="../view/dashboard.html" class="text-sm px-3 py-2 rounded-md bg-white/5">⬅ Dashboard</a>
+  </header>
+
+  <section class="max-w-4xl mx-auto px-6 py-8">
+    <div id="profileBox" class="rounded-xl bg-white/5 p-6 border border-white/6">
+      <p class="mb-2"><strong>Nom :</strong> <span id="profileName">-</span></p>
+      <p class="mb-2"><strong>Email :</strong> <span id="profileEmail">-</span></p>
+      <p class="mb-4"><strong>Téléphone :</strong> <span id="profilePhone">-</span></p>
+
+      <div class="flex gap-3 mb-4">
+        <input id="editName" placeholder="Nouveau nom" class="flex-1 px-3 py-2 rounded-lg bg-white/6 text-black" />
+        <input id="editPhone" placeholder="Nouveau téléphone" class="w-48 px-3 py-2 rounded-lg bg-white/6 text-black" />
+        <button id="saveProfileBtn" class="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-500 hover:shadow-lg hover:scale-105 transition-all duration-200">Sauvegarder</button>
+      </div>
+      <div id="updateMsg" class="text-sm mb-4 text-green-400"></div>
+
+      <hr class="border-white/6 my-4" />
+      <h4 class="mb-2">Changer le mot de passe</h4>
+      <div class="mb-3">
+        <input id="currentPassword" type="password" placeholder="Mot de passe actuel" class="w-full px-3 py-2 rounded-lg bg-white/6 text-black" />
+      </div>
+      <div class="flex gap-3 mb-3">
+        <input id="newPassword" type="password" placeholder="Nouveau mot de passe" class="flex-1 px-3 py-2 rounded-lg bg-white/6 text-black" />
+        <input id="confirmPassword" type="password" placeholder="Confirmer" class="flex-1 px-3 py-2 rounded-lg bg-white/6 text-black" />
+        <button id="changePasswordBtn" class="px-4 py-2 rounded-lg bg-emerald-500 hover:shadow-lg hover:scale-105 transition-all duration-200">Modifier</button>
+      </div>
+      <div id="passwordMsg" class="text-sm mb-4 text-green-400"></div>
+
+      <div class="mt-4">
+        <button id="logoutBtn" class="px-4 py-2 rounded-lg bg-white/6">Déconnexion</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="../controlleur/profile.js"></script>
+</body>
+</html>
